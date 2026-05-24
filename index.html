@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Cachi! 💖</title>
+  <meta name="description" content="A beautiful Ghibli-inspired interactive birthday surprise made with real love for Cachi.">
+  
+  <!-- Cute & Playful Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Pacifico&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fullscreen Vignette & Background Sky states -->
+  <div class="sky-background" id="sky-theme"></div>
+  <div class="film-vignette"></div>
+
+  <!-- Background Particle Canvas (Stars, floating hearts, flower petals, fireworks) -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Background Slow Moving Cartoon Clouds -->
+  <div class="cloud-bg-container">
+    <div class="cartoon-cloud cloud-1"></div>
+    <div class="cartoon-cloud cloud-2"></div>
+    <div class="cartoon-cloud cloud-3"></div>
+  </div>
+
+  <!-- Floating Cute Music Note Toggle Button -->
+  <button id="music-toggle" class="music-btn" aria-label="Toggle Romantic Music">
+    <svg class="music-icon" viewBox="0 0 24 24" width="28" height="28">
+      <path fill="currentColor" d="M12,3V13.55A4,4,0,1,0,14,17V7H18V3ZM10,19a2,2,0,1,1,2-2A2,2,0,0,1,10,19Z"/>
+    </svg>
+    <div class="sound-waves">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+
+  <!-- Cute Transition Cloud Overlay -->
+  <div id="transition-overlay" class="transition-cloud">
+    <div class="transition-inner-text">✨ Sending Love... ✨</div>
+  </div>
+
+  <!-- Main Viewport Container -->
+  <main id="app-container">
+
+    <!-- ================= PAGE 1: INTRO PAGE ================= -->
+    <section id="page-1" class="page active">
+      <div class="container welcome-container">
+        
+        <!-- Sequential glowing text reveals -->
+        <h1 class="welcome-title text-bounce" id="hbd-title">HAPPY BIRTHDAY ❤️</h1>
+        <h2 class="welcome-tagline" id="hbd-tagline">Tonight is all about you…</h2>
+        <p class="welcome-subtitle" id="hbd-sub">You survived another year with me 😌❤️</p>
+
+        <!-- Bouncing Teddy Bear SVG -->
+        <div class="teddy-container">
+          <svg id="cute-teddy" class="teddy-svg" viewBox="0 0 200 200" width="160" height="160">
+            <!-- Ears -->
+            <circle cx="50" cy="50" r="24" fill="#C49A70" stroke="#4A3E3D" stroke-width="6"/>
+            <circle cx="50" cy="50" r="12" fill="#FFC0CB"/>
+            <circle cx="150" cy="50" r="24" fill="#C49A70" stroke="#4A3E3D" stroke-width="6"/>
+            <circle cx="150" cy="50" r="12" fill="#FFC0CB"/>
+            <!-- Body -->
+            <ellipse cx="100" cy="160" rx="60" ry="40" fill="#B3855C" stroke="#4A3E3D" stroke-width="6"/>
+            <!-- Head -->
+            <circle cx="100" cy="95" r="55" fill="#C49A70" stroke="#4A3E3D" stroke-width="6"/>
+            <!-- Eyes -->
+            <circle cx="75" cy="88" r="7.5" fill="#4A3E3D"/>
+            <circle cx="125" cy="88" r="7.5" fill="#4A3E3D"/>
+            <circle cx="73" cy="85" r="2.5" fill="#FFF"/>
+            <circle cx="123" cy="85" r="2.5" fill="#FFF"/>
+            <!-- Snout -->
+            <ellipse cx="100" cy="112" rx="20" ry="14" fill="#FFF6EA" stroke="#4A3E3D" stroke-width="4"/>
+            <!-- Nose & Mouth -->
+            <path d="M100,104 Q100,109 100,111 Q95,116 93,116 M100,111 Q105,116 107,116" fill="none" stroke="#4A3E3D" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="94,103 106,103 100,108" fill="#4A3E3D"/>
+            <!-- Cute Rosy Cheeks -->
+            <circle id="teddy-cheek-left" cx="62" cy="104" r="8" fill="#FF8DA1" opacity="0.6"/>
+            <circle id="teddy-cheek-right" cx="138" cy="104" r="8" fill="#FF8DA1" opacity="0.6"/>
+            <!-- Arms -->
+            <circle cx="60" cy="145" r="15" fill="#C49A70" stroke="#4A3E3D" stroke-width="5"/>
+            <circle cx="140" cy="145" r="15" fill="#C49A70" stroke="#4A3E3D" stroke-width="5"/>
+          </svg>
+          <div class="teddy-shadow"></div>
+          <div class="click-speech-bubble" id="teddy-bubble">Tap my nose! 🧸</div>
+        </div>
+
+        <!-- Bouncing Gift Boxes -->
+        <div class="gifts-row">
+          <div class="gift-box gift-pink" id="gift-1" onclick="openGift(1)">
+            <div class="gift-lid"></div>
+            <div class="gift-body"></div>
+            <div class="gift-ribbon"></div>
+          </div>
+          <div class="gift-box gift-blue" id="gift-2" onclick="openGift(2)">
+            <div class="gift-lid"></div>
+            <div class="gift-body"></div>
+            <div class="gift-ribbon"></div>
+          </div>
+        </div>
+
+        <!-- Start Surprise Button -->
+        <button id="start-surprise-btn" class="cute-btn primary-btn bounce-hover" onclick="goToPage(2)">
+          Start Your Surprise 🎁
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ================= PAGE 2: GAME CHOICE ================= -->
+    <section id="page-2" class="page">
+      <div class="container game-hub-container">
+        
+        <!-- SECTION A: PLAY OR SKIP OPTION -->
+        <div id="game-choice-panel" class="card">
+          <h2 class="card-title text-bounce">Play a Game With Me 🎮</h2>
+          <p class="card-desc">Let's see if you can win against me in my special game cabinet. 🥰</p>
+          
+          <div class="game-choice-buttons">
+            <button class="cute-btn game-btn play-btn" onclick="startPlayGame()">Play Game 💖</button>
+            <button class="cute-btn game-btn skip-btn" onclick="triggerSkipPlea()">Skip Game 😒</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= PAGE 3: CRYING PLEA ================= -->
+    <section id="page-3" class="page">
+      <div class="container game-hub-container">
+
+        <!-- SECTION B: "SKIP GAME" PLEA SCREEN (EXTRA CUTE & CLEAN) -->
+        <div id="game-skip-panel" class="card text-center">
+          <div class="sad-cloud-container">
+            <div class="sad-cloud animated-float">
+              <span class="sad-eye">🥺</span>
+              <span class="sad-eye">🥺</span>
+            </div>
+            <div class="raining-hearts">
+              <span class="rain-heart">💔</span>
+              <span class="rain-heart">💔</span>
+              <span class="rain-heart">💔</span>
+            </div>
+          </div>
+          <h2 class="plea-title jiggle-text">Pleeease play the game 🥺</h2>
+          <p class="plea-desc">Cachi… my heart is breaking 😭💔 Just one quick game, pretty please?</p>
+          
+          <div class="crying-emoji-bounce">😭💦</div>
+          
+          <button class="cute-btn primary-btn plea-accept-btn shake-hover" onclick="backToGameFromPlea()">
+            Okay Fine I'll Play 😭
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= PAGE 4: ACTUAL GAME ================= -->
+    <section id="page-4" class="page">
+      <div class="container game-hub-container">
+
+        <!-- SECTION C: CUTE MINI-GAME AGAINST BABY GIRL 🎀 -->
+        <div id="game-play-panel" class="card">
+          
+          <!-- Baby Girl expressive avatar banner -->
+          <div class="baby-girl-header">
+            <div class="baby-girl-avatar-box">
+              <svg id="baby-girl-avatar" class="baby-avatar-svg" viewBox="0 0 100 100" width="80" height="80">
+                <!-- Hair back -->
+                <path d="M20,60 C10,30 20,10 50,10 C80,10 90,30 80,60" fill="#4A3E3D" stroke="#2c2524" stroke-width="4"/>
+                <!-- Face -->
+                <circle cx="50" cy="50" r="30" fill="#FFEAD2" stroke="#4A3E3D" stroke-width="4"/>
+                <!-- Hair Bangs -->
+                <path d="M20,40 C35,25 45,35 50,25 C55,35 65,25 80,40 C85,25 75,10 50,10 C25,10 15,25 20,40" fill="#4A3E3D" stroke="#2c2524" stroke-width="2"/>
+                <rect x="18" y="38" width="8" height="20" rx="4" fill="#4A3E3D"/>
+                <rect x="74" y="38" width="8" height="20" rx="4" fill="#4A3E3D"/>
+                <!-- Bow (🎀) -->
+                <path d="M35,18 C30,10 40,5 45,15 C50,5 60,10 55,18 Z" fill="#FF4B6E" stroke="#4A3E3D" stroke-width="3"/>
+                <circle cx="46" cy="14" r="5" fill="#FFF"/>
+                <!-- Eyes Group (Smug, sad, shocked, normal) -->
+                <g class="eyes normal-eyes">
+                  <circle cx="38" cy="50" r="4.5" fill="#4A3E3D"/>
+                  <circle cx="62" cy="50" r="4.5" fill="#4A3E3D"/>
+                  <circle cx="36" cy="48" r="1.5" fill="#FFF"/>
+                  <circle cx="60" cy="48" r="1.5" fill="#FFF"/>
+                </g>
+                <g class="eyes smug-eyes hidden">
+                  <path d="M30,52 Q38,44 42,50" fill="none" stroke="#4A3E3D" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M70,52 Q62,44 58,50" fill="none" stroke="#4A3E3D" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <g class="eyes sad-eyes hidden">
+                  <path d="M32,46 Q38,54 44,46" fill="none" stroke="#4A3E3D" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M68,46 Q62,54 56,46" fill="none" stroke="#4A3E3D" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <g class="eyes shocked-eyes hidden">
+                  <ellipse cx="38" cy="50" rx="5" ry="7" fill="#4A3E3D" stroke="#FFF" stroke-width="1.5"/>
+                  <ellipse cx="62" cy="50" rx="5" ry="7" fill="#4A3E3D" stroke="#FFF" stroke-width="1.5"/>
+                </g>
+                <!-- Blushing cheeks -->
+                <circle cx="32" cy="58" r="4" fill="#FF8DA1" opacity="0.7"/>
+                <circle cx="68" cy="58" r="4" fill="#FF8DA1" opacity="0.7"/>
+                <!-- Mouth -->
+                <path id="baby-mouth" d="M46,62 Q50,65 54,62" fill="none" stroke="#4A3E3D" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <div class="character-name">Baby Girl 🎀</div>
+            </div>
+            
+            <!-- Speech Bubble dialogue box -->
+            <div class="speech-bubble">
+              <span id="baby-girl-dialogue">Hehe, let's see if you can win, Cachi! 😜</span>
+            </div>
+          </div>
+
+          <!-- Tic Tac Toe Grid -->
+          <div class="ttt-board" id="ttt-grid">
+            <div class="ttt-cell" data-index="0" onclick="playerMove(0)"></div>
+            <div class="ttt-cell" data-index="1" onclick="playerMove(1)"></div>
+            <div class="ttt-cell" data-index="2" onclick="playerMove(2)"></div>
+            <div class="ttt-cell" data-index="3" onclick="playerMove(3)"></div>
+            <div class="ttt-cell" data-index="4" onclick="playerMove(4)"></div>
+            <div class="ttt-cell" data-index="5" onclick="playerMove(5)"></div>
+            <div class="ttt-cell" data-index="6" onclick="playerMove(6)"></div>
+            <div class="ttt-cell" data-index="7" onclick="playerMove(7)"></div>
+            <div class="ttt-cell" data-index="8" onclick="playerMove(8)"></div>
+          </div>
+
+          <!-- Announcer controls -->
+          <div id="game-status-announcer" class="game-status-text">Your turn! Tap a square! 💖</div>
+          
+          <div class="game-action-controls">
+            <button id="game-rematch-btn" class="cute-btn secondary-btn hidden" onclick="resetGameBoard()">Play Again 🔄</button>
+            <button id="game-next-btn" class="cute-btn primary-btn bounce-hover hidden" onclick="goToPage(5)">Continue to Gallery 📸</button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= PAGE 5: MEMORY polaroid SCRAPBOOK ================= -->
+    <section id="page-5" class="page">
+      <div class="container scrapbook-container">
+        
+        <h2 class="scrapbook-title text-bounce">Our Sweetest Memories 📸</h2>
+        <p class="scrapbook-subtitle">A physical scrapbook of us. Click to shuffle through or tap to flip for secret notes! ✨</p>
+
+        <!-- Polaroid Deck Stack -->
+        <div class="scrapbook-deck-wrapper">
+          <div class="polaroid-deck" id="scrapbook-deck">
+            
+            <!-- Polaroid 1 -->
+            <div class="polaroid-card active-card" data-card-index="0" onclick="cycleDeckCard(0)">
+              <div class="washi-tape pink-tape"></div>
+              <div class="photo-wrapper">
+                <img src="assets/photo1_fence.jpg" alt="Fence Selfie" class="couple-photo">
+                <div class="photo-overlay-sparkle">✨</div>
+              </div>
+              <div class="polaroid-caption">Double peace, double love! ✌️💖</div>
+              
+              <!-- Flippable Card Back details -->
+              <div class="card-secret-back">
+                <h4 class="cursive-secret-title">Remember this day? 🥺</h4>
+                <p class="secret-text">Surviving our goofy walks together. I loved making peace signs with you and laughing at the fence posts. You looked incredibly adorable in pink! 🌸</p>
+              </div>
+              <div class="cute-sticker flower-sticker">🌸</div>
+            </div>
+
+            <!-- Polaroid 2 -->
+            <div class="polaroid-card" data-card-index="1" onclick="cycleDeckCard(1)">
+              <div class="washi-tape blue-tape"></div>
+              <div class="photo-wrapper">
+                <img src="assets/photo3_spark.jpg" alt="Loving Gaze" class="couple-photo">
+                <div class="photo-overlay-sparkle">✨</div>
+              </div>
+              <div class="polaroid-caption">Those beautiful eyes... 🥺✨</div>
+              
+              <div class="card-secret-back">
+                <h4 class="cursive-secret-title">Still my favorite moment.</h4>
+                <p class="secret-text">The way you look at me makes my heart skip a beat... or maybe a hundred beats! I get lost looking at you like this. Forever my favorite stargaze. 🚀💖</p>
+              </div>
+              <div class="cute-sticker heart-sticker">💖</div>
+            </div>
+
+            <!-- Polaroid 3 -->
+            <div class="polaroid-card" data-card-index="2" onclick="cycleDeckCard(2)">
+              <div class="washi-tape grid-tape"></div>
+              <div class="photo-wrapper">
+                <img src="assets/photo4_hearts.jpg" alt="Hearts Selfie" class="couple-photo">
+                <div class="photo-overlay-sparkle">✨</div>
+              </div>
+              <div class="polaroid-caption">Floating in love! 🚀🌸</div>
+              
+              <div class="card-secret-back">
+                <h4 class="cursive-secret-title">You looked so cute here 😭❤️</h4>
+                <p class="secret-text">Floating in sweet stickers! You are my absolute favorite person in the entire universe. No amount of heart filters can match the real warmth in your smile! 🌟</p>
+              </div>
+              <div class="cute-sticker star-sticker">⭐</div>
+            </div>
+
+            <!-- Polaroid 4 -->
+            <div class="polaroid-card" data-card-index="3" onclick="cycleDeckCard(3)">
+              <div class="washi-tape yellow-tape"></div>
+              <div class="photo-wrapper">
+                <img src="assets/photo5_hands.jpg" alt="Hands collage" class="couple-photo">
+                <div class="photo-overlay-sparkle">✨</div>
+              </div>
+              <div class="polaroid-caption">Holding hands forever 🤝❤️</div>
+              
+              <div class="card-secret-back">
+                <h4 class="cursive-secret-title">Together, hamesha.</h4>
+                <p class="secret-text">Holding hands, walking together, forever and ever. My favorite place in the entire world is right next to you, matching your footsteps. 🤝✨</p>
+              </div>
+              <div class="cute-sticker bow-sticker">🎀</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Navigation selectors -->
+        <div class="scrapbook-navigation">
+          <button class="nav-arrow prev-arrow" onclick="prevDeckCard()" aria-label="Previous Memory">◀</button>
+          <div class="deck-indicators" id="deck-indicators">
+            <span class="dot active-dot" onclick="setDeckCard(0)"></span>
+            <span class="dot" onclick="setDeckCard(1)"></span>
+            <span class="dot" onclick="setDeckCard(2)"></span>
+            <span class="dot" onclick="setDeckCard(3)"></span>
+          </div>
+          <button class="nav-arrow next-arrow" onclick="nextDeckCard()" aria-label="Next Memory">▶</button>
+        </div>
+
+        <p class="scrapbook-tip">💡 Click the active card to flip and reveal the secret handwritten notes! 📝</p>
+
+        <!-- Gallery button CTA -->
+        <div class="text-center mt-3">
+          <button id="cake-transition-btn" class="cute-btn primary-btn bounce-hover" onclick="goToPage(6)">
+            Birthday Cake Time 🎂
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= PAGE 6: BIRTHDAY CAKE WISH ================= -->
+    <section id="page-6" class="page">
+      <div class="container cake-page-container">
+        
+        <h2 class="cake-title text-bounce">Make a Wish, Cachi! 🎂</h2>
+        <p class="cake-subtitle">A magical moment for a magical girl. Tap to blow out the candles...</p>
+
+        <!-- Blinking hanging colored fairy lights -->
+        <div class="fairy-lights-string">
+          <span class="light bulb-1"></span>
+          <span class="light bulb-2"></span>
+          <span class="light bulb-3"></span>
+          <span class="light bulb-4"></span>
+          <span class="light bulb-5"></span>
+          <span class="light bulb-6"></span>
+        </div>
+
+        <!-- Cake unit wraps -->
+        <div class="cake-display-wrapper">
+          <div class="magical-glow-circle"></div>
+
+          <!-- SVG layered birthday cake -->
+          <div class="cake-box" onclick="blowCandles()">
+            <svg id="birthday-cake-svg" class="cake-svg" viewBox="0 0 240 280" width="220" height="250">
+              <!-- Cake Stand -->
+              <ellipse cx="120" cy="245" rx="90" ry="12" fill="#E6F0FA" stroke="#4A3E3D" stroke-width="5"/>
+              <rect x="95" y="247" width="50" height="15" fill="#C7E0F4" stroke="#4A3E3D" stroke-width="5" rx="5"/>
+              
+              <!-- Bottom Tier Cake -->
+              <rect x="45" y="170" width="150" height="65" fill="#FFD1DC" stroke="#4A3E3D" stroke-width="5" rx="8"/>
+              <!-- Frosting Drops Bottom -->
+              <path d="M45,185 C60,200 70,185 85,200 C100,185 110,200 125,185 C140,200 150,185 165,200 C180,185 190,195 195,185 L195,170 L45,170 Z" fill="#FFF6EA"/>
+              <ellipse cx="120" cy="170" rx="75" ry="8" fill="#FFF"/>
+
+              <!-- Top Tier Cake -->
+              <rect x="65" y="110" width="110" height="55" fill="#C7E0F4" stroke="#4A3E3D" stroke-width="5" rx="6"/>
+              <!-- Frosting Drops Top -->
+              <path d="M65,120 C75,135 85,120 95,135 C105,120 115,135 125,120 C135,135 145,120 155,135 C165,120 171,130 175,120 L175,110 L65,110 Z" fill="#FFF"/>
+              <ellipse cx="120" cy="110" rx="55" ry="6" fill="#FFF"/>
+
+              <!-- Strawberry toppings -->
+              <g class="strawberries">
+                <path d="M80,105 Q85,95 90,105 Z" fill="#FF4B6E" stroke="#4A3E3D" stroke-width="3"/>
+                <path d="M120,105 Q125,95 130,105 Z" fill="#FF4B6E" stroke="#4A3E3D" stroke-width="3"/>
+                <path d="M150,105 Q155,95 160,105 Z" fill="#FF4B6E" stroke="#4A3E3D" stroke-width="3"/>
+              </g>
+
+              <!-- Flickering Candles -->
+              <g class="candles-layer">
+                
+                <!-- Candle 1 -->
+                <g class="candle-unit" id="candle-0">
+                  <rect x="85" y="65" width="8" height="35" fill="#FFB7C5" stroke="#4A3E3D" stroke-width="2.5" rx="2"/>
+                  <!-- Flickering vector flame -->
+                  <path class="flame-element" d="M89,62 C85,52 93,52 89,40 C85,52 93,52 89,62 Z" fill="#FFA500"/>
+                  <path class="flame-core" d="M89,59 C87,54 91,54 89,48 C87,54 91,54 89,59 Z" fill="#FFD700"/>
+                  <circle class="smoke-puff hidden" cx="89" cy="45" r="0" fill="#FFF" opacity="0.8"/>
+                </g>
+
+                <!-- Candle 2 -->
+                <g class="candle-unit" id="candle-1">
+                  <rect x="116" y="55" width="8" height="45" fill="#FFF" stroke="#4A3E3D" stroke-width="2.5" rx="2"/>
+                  <path class="flame-element" d="M120,52 C116,42 124,42 120,30 C116,42 124,42 120,52 Z" fill="#FFA500"/>
+                  <path class="flame-core" d="M120,49 C118,44 122,44 120,38 C118,44 122,44 120,49 Z" fill="#FFD700"/>
+                  <circle class="smoke-puff hidden" cx="120" cy="35" r="0" fill="#FFF" opacity="0.8"/>
+                </g>
+
+                <!-- Candle 3 -->
+                <g class="candle-unit" id="candle-2">
+                  <rect x="147" y="65" width="8" height="35" fill="#FFB7C5" stroke="#4A3E3D" stroke-width="2.5" rx="2"/>
+                  <path class="flame-element" d="M151,62 C147,52 155,52 151,40 C147,52 155,52 151,62 Z" fill="#FFA500"/>
+                  <path class="flame-core" d="M151,59 C149,54 153,54 151,48 C149,54 153,54 151,59 Z" fill="#FFD700"/>
+                  <circle class="smoke-puff hidden" cx="151" cy="45" r="0" fill="#FFF" opacity="0.8"/>
+                </g>
+
+              </g>
+            </svg>
+          </div>
+          
+          <div class="cake-shadow"></div>
+        </div>
+
+        <!-- Blow button -->
+        <button id="blow-candles-btn" class="cute-btn primary-btn blow-btn shake-hover" onclick="blowCandles()">
+          Blow The Candles 💨
+        </button>
+
+        <!-- Hidden magical birthday announcements -->
+        <div id="magical-birthday-announcement" class="hidden-panel text-center">
+          <h2 class="love-announcement-title pop-in-text">HAPPY BIRTHDAY MY LOVE ❤️</h2>
+          <p class="love-announcement-desc">You are the most beautiful part of my life. 🌟 Now, I have one final secret surprise prepared just for you...</p>
+          
+          <button id="message-transition-btn" class="cute-btn romantic-btn pulse-glow-btn" onclick="goToPage(7)">
+            Open My Message 💌
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= PAGE 7: FINAL LOVE LETTER ================= -->
+    <section id="page-7" class="page">
+      <div class="container letter-page-container">
+        
+        <!-- Romantic glowing moon -->
+        <div class="glowing-moon animated-float">🌙</div>
+
+        <!-- Gold Gold Gold polaroid kiss photo frame -->
+        <div class="kiss-photo-frame-wrapper">
+          <div class="kiss-polaroid-frame">
+            <div class="heart-washi-tape"></div>
+            <img src="assets/photo2_kiss.jpg" alt="Kiss cheek couple photo" class="kiss-photo">
+            <div class="kiss-caption font-cursive">The best birthday kiss! 💋</div>
+          </div>
+        </div>
+
+        <!-- Sliding envelope sealed with heart -->
+        <div class="envelope-outer" id="love-envelope-box" onclick="openLoveLetter()">
+          <div class="envelope">
+            <div class="envelope-hearts-emitter" id="env-hearts"></div>
+            <div class="envelope-flap" id="env-flap"></div>
+            
+            <!-- Hinglish letter sheet sliding up -->
+            <div class="letter-sheet" id="env-letter-sheet">
+              <div class="letter-inner-content">
+                <div class="letter-scroll-area">
+                  <h3 class="letter-header font-cursive">Dear Cachi, 💖</h3>
+                  <div class="letter-body-text" id="typewriter-love-message">
+                    <!-- Hinglish letter prints here dynamically in script.js -->
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="envelope-front"></div>
+          </div>
+          <div class="envelope-hint" id="env-tap-hint">👇 Tap the envelope to open my heart! 💌</div>
+        </div>
+
+        <!-- Pulsing heart cinematic zoom out ending -->
+        <div id="final-cinematic-scene" class="hidden-panel text-center">
+          <div class="beating-heart-glow">❤️</div>
+          <h2 class="final-title font-cursive">Forever Yours</h2>
+          <p class="final-sub">To the moon and back, baby. Happy Birthday! 🌟💕</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Taylor Swift Love Story background audio -->
+  <audio id="romantic-bg-audio" loop preload="auto">
+    <source src="https://raw.githubusercontent.com/maharshinathby9/birthday-music/main/music.mp3%20(2).mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- JS Controller Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
